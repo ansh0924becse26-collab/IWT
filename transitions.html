@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Transition and Rotation</title>
+</head>
+
+<style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color:white;
+        }
+
+        .box {
+            height: 150px;
+            width: 150px;
+            background-color: royalblue;
+            
+
+            transition: all 2s ease;
+        }
+
+        .box:hover {
+            background-color: red;
+            transform: rotate(360deg) scale(1.2);
+            border-radius: 50%;
+        }
+</style>
+
+<body>
+
+    <div class="box"></div>
+
+</body>
+</html>

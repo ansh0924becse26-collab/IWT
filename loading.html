@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Animation</title>
+</head>
+<style>
+    body {
+        background-color: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .loader {
+        width: 80px;
+        height: 80px;
+        border: 8px solid grey;
+        border-top: 8px solid red;
+        border-radius: 50%;
+
+        animation: rotate 1s ease-in-out infinite ;
+    }
+
+    @keyframes rotate {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+</style>
+<body>
+
+    <div class="loader"></div>
+
+</body>
+</html>
