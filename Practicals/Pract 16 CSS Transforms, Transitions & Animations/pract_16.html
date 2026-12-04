@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Creative Studio - CSS Animation</title>
+
+<style>
+
+    /* Universal Selector */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    /* Body */
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f5f9;
+        color: #333;
+    }
+
+    /* Navigation */
+    nav {
+        background-color: #172b4d;
+        color: white;
+        padding: 20px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    nav h2 {
+        font-size: 24px;
+        letter-spacing: 1px;
+    }
+
+    nav ul {
+        display: flex;
+        gap: 25px;
+        list-style: none;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+        color: #ffc107;
+    }
+
+    /* Hero Section */
+    .hero {
+        min-height: 400px;
+        background: linear-gradient(120deg, #254b87, #667eea);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 40px 20px;
+
+        animation: fadeIn 1.5s ease;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+        margin-bottom: 15px;
+
+        animation: slideDown 1s ease;
+    }
+
+    .hero p {
+        font-size: 18px;
+        margin-bottom: 25px;
+    }
+
+    /* Hero Button */
+    .hero button {
+        padding: 13px 30px;
+        border: none;
+        border-radius: 5px;
+        background-color: #ffc107;
+        color: #222;
+        font-size: 16px;
+        cursor: pointer;
+
+        transition: transform 0.3s,
+                    background-color 0.3s;
+    }
+
+    .hero button:hover {
+        transform: scale(1.1);
+        background-color: white;
+    }
+
+    /* Main Heading */
+    .heading {
+        text-align: center;
+        margin: 45px 0 30px;
+    }
+
+    .heading h2 {
+        font-size: 30px;
+        color: #172b4d;
+    }
+
+    .heading p {
+        color: #777;
+        margin-top: 10px;
+    }
+
+    /* Cards Container */
+    .container {
+        width: 90%;
+        max-width: 1100px;
+        margin: auto;
+
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 25px;
+    }
+
+    /* Cards */
+    .card {
+        width: 300px;
+        background-color: white;
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+
+        transition: transform 0.4s ease,
+                    box-shadow 0.4s ease;
+    }
+
+    /* Card Hover Transform */
+    .card:hover {
+        transform: translateY(-12px) scale(1.03);
+
+        box-shadow: 0 12px 25px rgba(0,0,0,0.18);
+    }
+
+    /* Images */
+    .image {
+        width: 100%;
+        height: 170px;
+        background-color: #e8edfa;
+        border-radius: 8px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        font-size: 70px;
+        margin-bottom: 18px;
+
+        transition: transform 0.5s ease;
+    }
+
+    /* Image Hover */
+    .image:hover {
+        transform: rotate(5deg) scale(1.08);
+    }
+
+    /* Card Text */
+    .card h3 {
+        color: #254b87;
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+    .card p {
+        color: #777;
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    /* Card Button */
+    .card button {
+        background-color: #254b87;
+        color: white;
+        border: none;
+        padding: 11px 25px;
+        border-radius: 5px;
+        margin-top: 18px;
+        cursor: pointer;
+
+        transition: all 0.3s ease;
+    }
+
+    .card button:hover {
+        background-color: #e63946;
+        transform: scale(1.1);
+    }
+
+    /* Animation Section */
+    .animation-section {
+        background-color: white;
+        width: 90%;
+        max-width: 900px;
+        margin: 60px auto;
+        padding: 35px;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .animation-section h2 {
+        color: #172b4d;
+        margin-bottom: 25px;
+    }
+
+    /* Rotating Circle */
+    .circle {
+        width: 80px;
+        height: 80px;
+        background-color: #e63946;
+        border-radius: 50%;
+        margin: 20px auto;
+
+        animation: rotate 3s linear infinite;
+    }
+
+    /* Bouncing Box */
+    .box {
+        width: 80px;
+        height: 80px;
+        background-color: #254b87;
+        margin: 30px auto;
+
+        animation: bounce 1.5s ease-in-out infinite;
+    }
+
+    /* Loading Animation */
+    .loader {
+        width: 50px;
+        height: 50px;
+        border: 5px solid #ddd;
+        border-top: 5px solid #254b87;
+        border-radius: 50%;
+        margin: 25px auto;
+
+        animation: rotate 1s linear infinite;
+    }
+
+    /* Footer */
+    footer {
+        background-color: #172b4d;
+        color: white;
+        text-align: center;
+        padding: 22px;
+        margin-top: 50px;
+    }
+
+    /* KEYFRAME ANIMATIONS */
+
+    @keyframes fadeIn {
+
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+
+    }
+
+    @keyframes slideDown {
+
+        from {
+            transform: translateY(-50px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+    }
+
+    @keyframes rotate {
+
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+
+    }
+
+    @keyframes bounce {
+
+        0%, 100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-30px);
+        }
+
+    }
+
+    /* Responsive Design */
+    @media (max-width: 700px) {
+
+        nav {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        nav ul {
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: 30px;
+        }
+
+        .container {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 350px;
+        }
+
+    }
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav>
+
+    <h2>Creative Studio</h2>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+
+</nav>
+
+
+<!-- Hero Section -->
+<section class="hero">
+
+    <h1>Bring Your Ideas to Life</h1>
+
+    <p>
+        Explore modern web designs with CSS
+        transforms, transitions and animations.
+    </p>
+
+    <button>Explore Now</button>
+
+</section>
+
+
+<!-- Services Section -->
+<div class="heading">
+
+    <h2>Our Services</h2>
+
+    <p>Creative solutions for modern websites</p>
+
+</div>
+
+
+<!-- Cards Container -->
+<div class="container">
+
+
+    <!-- Card 1 -->
+    <div class="card">
+
+        <div class="image">
+            🎨
+        </div>
+
+        <h3>Web Designing</h3>
+
+        <p>
+            Create beautiful and attractive
+            website designs with modern layouts.
+        </p>
+
+        <button>Learn More</button>
+
+    </div>
+
+
+    <!-- Card 2 -->
+    <div class="card">
+
+        <div class="image">
+            💻
+        </div>
+
+        <h3>Development</h3>
+
+        <p>
+            Build responsive and interactive
+            websites using HTML, CSS and JavaScript.
+        </p>
+
+        <button>Learn More</button>
+
+    </div>
+
+
+    <!-- Card 3 -->
+    <div class="card">
+
+        <div class="image">
+            🚀
+        </div>
+
+        <h3>Digital Solutions</h3>
+
+        <p>
+            Improve your online presence
+            through modern digital solutions.
+        </p>
+
+        <button>Learn More</button>
+
+    </div>
+
+
+</div>
+
+
+<!-- Animation Demonstration -->
+<section class="animation-section">
+
+    <h2>CSS Animation Demonstration</h2>
+
+    <p>Rotating Circle</p>
+
+    <div class="circle"></div>
+
+    <p>Bouncing Box</p>
+
+    <div class="box"></div>
+
+    <p>Loading Animation</p>
+
+    <div class="loader"></div>
+
+</section>
+
+
+<!-- Footer -->
+<footer>
+
+    <p>© 2026 Creative Studio | HTML & CSS Practical</p>
+
+</footer>
+
+</body>
+</html>

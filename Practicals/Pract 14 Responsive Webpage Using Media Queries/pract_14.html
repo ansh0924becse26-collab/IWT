@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Daily News Portal</title>
+
+    <style>
+
+        /* Universal Selector */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: #172b4d;
+            color: white;
+            min-height: 15vh;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #e63946;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            padding: 1rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffe082;
+        }
+
+        /* Breaking News */
+        .breaking {
+            background-color: #fff3cd;
+            padding: 1rem 2rem;
+            border-bottom: 2px solid #e63946;
+        }
+
+        .breaking strong {
+            color: #e63946;
+        }
+
+        /* Main Container */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 2rem auto;
+
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        /* Main News Section */
+        .news-section {
+            flex: 3;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #172b4d;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #e63946;
+            padding-bottom: 0.5rem;
+        }
+
+        /* News Cards */
+        .news-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .news-card {
+            background-color: white;
+            width: calc(50% - 0.75rem);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        /* News Image */
+        .news-image {
+            height: 12rem;
+            background-color: #dce3ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4rem;
+        }
+
+        /* News Content */
+        .news-content {
+            padding: 1.2rem;
+        }
+
+        .news-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.7rem;
+            color: #172b4d;
+        }
+
+        .news-content p {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .category {
+            display: inline-block;
+            background-color: #e63946;
+            color: white;
+            padding: 0.25rem 0.7rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-bottom: 0.7rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            flex: 1;
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h2 {
+            color: #172b4d;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #172b4d;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        /* TABLET BREAKPOINT */
+        @media (max-width: 900px) {
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .container {
+                width: 95%;
+                gap: 1rem;
+            }
+
+            .news-card {
+                width: 100%;
+            }
+
+            .sidebar {
+                flex: 1;
+            }
+
+        }
+
+        /* MOBILE BREAKPOINT */
+        @media (max-width: 600px) {
+
+            header {
+                min-height: 12vh;
+                padding: 1.5rem 1rem;
+            }
+
+            header h1 {
+                font-size: 1.7rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 0.7rem;
+            }
+
+            .breaking {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .container {
+                flex-direction: column;
+                width: 92%;
+            }
+
+            .news-section {
+                width: 100%;
+            }
+
+            .news-card {
+                width: 100%;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            footer {
+                font-size: 0.85rem;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+
+        <h1>DAILY NEWS</h1>
+
+        <p>Your Daily Source of Information</p>
+
+    </header>
+
+
+    <!-- Navigation -->
+    <nav>
+
+        <a href="#">Home</a>
+
+        <a href="#">National</a>
+
+        <a href="#">World</a>
+
+        <a href="#">Technology</a>
+
+        <a href="#">Sports</a>
+
+        <a href="#">Entertainment</a>
+
+    </nav>
+
+
+    <!-- Breaking News -->
+    <div class="breaking">
+
+        <strong>BREAKING NEWS:</strong>
+
+        Welcome to Daily News Portal. Stay updated with
+        the latest news and information.
+
+    </div>
+
+
+    <!-- Main Container -->
+    <div class="container">
+
+
+        <!-- News Section -->
+        <main class="news-section">
+
+            <h2 class="section-title">Latest News</h2>
+
+            <div class="news-container">
+
+
+                <!-- News 1 -->
+                <div class="news-card">
+
+                    <div class="news-image">🌍</div>
+
+                    <div class="news-content">
+
+                        <span class="category">World</span>
+
+                        <h3>Global Technology Development</h3>
+
+                        <p>
+                            Technology continues to transform
+                            the world through innovation,
+                            artificial intelligence and digital
+                            development.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- News 2 -->
+                <div class="news-card">
+
+                    <div class="news-image">💻</div>
+
+                    <div class="news-content">
+
+                        <span class="category">Technology</span>
+
+                        <h3>New Trends in Computer Science</h3>
+
+                        <p>
+                            Computer science is growing rapidly
+                            with new developments in programming,
+                            robotics and artificial intelligence.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- News 3 -->
+                <div class="news-card">
+
+                    <div class="news-image">🏏</div>
+
+                    <div class="news-content">
+
+                        <span class="category">Sports</span>
+
+                        <h3>Latest Sports Updates</h3>
+
+                        <p>
+                            Sports fans can follow the latest
+                            matches, tournaments and updates
+                            from around the world.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- News 4 -->
+                <div class="news-card">
+
+                    <div class="news-image">🎓</div>
+
+                    <div class="news-content">
+
+                        <span class="category">Education</span>
+
+                        <h3>Modern Education System</h3>
+
+                        <p>
+                            Digital learning platforms are
+                            creating new opportunities for
+                            students and educational institutions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </main>
+
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>Popular News</h2>
+
+            <ul>
+
+                <li>Technology and AI Updates</li>
+
+                <li>Latest Education News</li>
+
+                <li>International Headlines</li>
+
+                <li>Sports News and Results</li>
+
+                <li>Business and Economy</li>
+
+            </ul>
+
+        </aside>
+
+
+    </div>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>© 2026 Daily News Portal | All Rights Reserved</p>
+
+        <p>Designed using HTML5 and CSS3</p>
+
+    </footer>
+
+
+</body>
+
+</html>

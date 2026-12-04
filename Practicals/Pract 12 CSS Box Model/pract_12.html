@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Card Layout</title>
+
+    <style>
+
+        /* Universal Selector */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body Styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f4f7;
+            padding: 30px;
+        }
+
+        /* Main Heading */
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 35px;
+        }
+
+        /* Product Container */
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        /* Product Card */
+        .card {
+            width: 280px;
+            height: 390px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 10px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        /* Product Image */
+        .product-image {
+            width: 100%;
+            height: 150px;
+            background-color: #e8edf5;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        /* Product Name */
+        .card h2 {
+            font-size: 21px;
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        /* Product Description */
+        .card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        /* Price */
+        .price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #16834a;
+            margin-bottom: 15px;
+        }
+
+        /* Button */
+        .btn {
+            background-color: #2455a4;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* Button Hover */
+        .btn:hover {
+            background-color: #163b78;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 15px;
+            color: #777;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Our Products & Services</h1>
+
+    <p class="subtitle">
+        Choose the best products for your needs
+    </p>
+
+    <div class="container">
+
+        <!-- Product 1 -->
+        <div class="card">
+
+            <div class="product-image">
+                💻
+            </div>
+
+            <h2>Laptop</h2>
+
+            <p>
+                High-performance laptop for programming,
+                studying and everyday work.
+            </p>
+
+            <div class="price">₹55,000</div>
+
+            <button class="btn">Buy Now</button>
+
+        </div>
+
+
+        <!-- Product 2 -->
+        <div class="card">
+
+            <div class="product-image">
+                🎧
+            </div>
+
+            <h2>Headphones</h2>
+
+            <p>
+                Enjoy clear sound quality with comfortable
+                wireless headphones.
+            </p>
+
+            <div class="price">₹2,500</div>
+
+            <button class="btn">Buy Now</button>
+
+        </div>
+
+
+        <!-- Product 3 -->
+        <div class="card">
+
+            <div class="product-image">
+                ⌚
+            </div>
+
+            <h2>Smart Watch</h2>
+
+            <p>
+                Track your daily activities with a stylish
+                and modern smartwatch.
+            </p>
+
+            <div class="price">₹3,999</div>
+
+            <button class="btn">Buy Now</button>
+
+        </div>
+
+
+        <!-- Product 4 -->
+        <div class="card">
+
+            <div class="product-image">
+                🌐
+            </div>
+
+            <h2>Web Development</h2>
+
+            <p>
+                Get professional website development
+                services for your business.
+            </p>
+
+            <div class="price">₹5,000</div>
+
+            <button class="btn">Get Service</button>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Product & Service Card Layout | HTML and CSS Practical</p>
+    </footer>
+
+</body>
+
+</html>
