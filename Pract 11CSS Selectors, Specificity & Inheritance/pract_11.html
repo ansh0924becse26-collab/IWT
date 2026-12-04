@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Profile</title>
+
+    <style>
+
+        /* Universal Selector */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Element Selector */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f4f8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Element Selector */
+        h1 {
+            color: #183b70;
+            text-align: center;
+        }
+
+        /* Class Selector */
+        .profile {
+            width: 60%;
+            margin: 40px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* ID Selector */
+        #student-name {
+            color: darkblue;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        /* Class Selector */
+        .course {
+            color: #e67e22;
+            font-weight: bold;
+            text-align: center;
+            margin: 10px;
+        }
+
+        /* Attribute Selector */
+        input[type="email"] {
+            padding: 10px;
+            width: 100%;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        /* Combined Selector */
+        .profile h2 {
+            color: #254b87;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* Combined Selector */
+        .profile p {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        /* Class Selector */
+        .skills {
+            background-color: #eef3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        /* Combined Selector */
+        .skills li {
+            margin-left: 20px;
+            padding: 4px;
+        }
+
+        /* Attribute Selector */
+        a[target="_blank"] {
+            color: blue;
+            text-decoration: none;
+        }
+
+        /* Pseudo-class */
+        a:hover {
+            color: red;
+            text-decoration: underline;
+        }
+
+        /* Class Selector */
+        .btn {
+            background-color: #254b87;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background-color: #e67e22;
+        }
+
+        /* Specificity Demonstration */
+
+        p {
+            color: gray;
+        }
+
+        .special {
+            color: green;
+        }
+
+        #unique {
+            color: purple;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #183b70;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 700px) {
+            .profile {
+                width: 90%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Student Profile</h1>
+    </header>
+
+
+    <!-- Student Profile -->
+    <div class="profile">
+
+        <h2 id="student-name">Ansh Arya</h2>
+
+        <p class="course">
+            B.E. Computer Science Engineering
+        </p>
+
+        <p style="text-align: center;">
+            Chitkara University, Punjab
+        </p>
+
+
+        <!-- Personal Information -->
+        <h2>Personal Information</h2>
+
+        <p><b>Student ID:</b> 2610990924</p>
+
+        <p><b>Group:</b> G1</p>
+
+        <p><b>Department:</b> Computer Science</p>
+
+        <p><b>University:</b> Chitkara University</p>
+
+
+        <!-- Contact Information -->
+        <h2>Contact Information</h2>
+
+        <p><b>Email Address:</b></p>
+
+        <input type="email"
+               placeholder="Enter your email address">
+
+
+        <!-- Skills Section -->
+        <h2>Technical Skills</h2>
+
+        <div class="skills">
+
+            <ul>
+                <li>C Programming</li>
+                <li>HTML5</li>
+                <li>CSS</li>
+                <li>Basic JavaScript</li>
+                <li>Linux Commands</li>
+            </ul>
+
+        </div>
+
+
+        <!-- About Me -->
+        <h2>About Me</h2>
+
+        <p>
+            I am a Computer Science Engineering student
+            interested in programming, web development,
+            and learning new technologies.
+        </p>
+
+
+        <!-- Specificity Demonstration -->
+        <h2>CSS Specificity Demonstration</h2>
+
+        <p>This is a normal paragraph.</p>
+
+        <p class="special">
+            This paragraph uses a class selector.
+        </p>
+
+        <p class="special" id="unique">
+            This paragraph uses an ID selector.
+        </p>
+
+
+        <!-- Social Link -->
+        <h2>My Profile</h2>
+
+        <a href="https://www.linkedin.com/"
+           target="_blank">
+            Visit LinkedIn
+        </a>
+
+        <br>
+
+        <button class="btn">
+            View Profile
+        </button>
+
+    </div>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>Student Profile | HTML & CSS Practical</p>
+
+    </footer>
+
+</body>
+
+</html>
