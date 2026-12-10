@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pseudo Classes and Elements</title>
+
+    <style>
+
+        /* Universal Selector */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f3f8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: #172b4d;
+            color: white;
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        header h1 {
+            font-size: 32px;
+        }
+
+        header p {
+            color: #dce3ef;
+            margin-top: 8px;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #254b87;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        /* Hover Pseudo-class */
+        nav a:hover {
+            color: #ffc107;
+        }
+
+        /* Active Pseudo-class */
+        nav a:active {
+            color: red;
+        }
+
+        /* Main Container */
+        .container {
+            width: 85%;
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        /* Profile Card */
+        .card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        /* BEFORE Pseudo-element */
+        .card h2::before {
+            content: "★ ";
+            color: orange;
+            font-size: 25px;
+        }
+
+        /* AFTER Pseudo-element */
+        .card h2::after {
+            content: " ★";
+            color: orange;
+            font-size: 25px;
+        }
+
+        .card h2 {
+            color: #254b87;
+            margin-bottom: 15px;
+        }
+
+        /* First Letter Pseudo-element */
+        .description::first-letter {
+            font-size: 35px;
+            color: #e63946;
+            font-weight: bold;
+        }
+
+        .description {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* Skills Section */
+        .skills {
+            background-color: #eef3ff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        .skills h3 {
+            color: #254b87;
+            margin-bottom: 12px;
+        }
+
+        .skills ul {
+            list-style: none;
+        }
+
+        /* First Child Pseudo-class */
+        .skills li:first-child {
+            color: green;
+            font-weight: bold;
+        }
+
+        /* Last Child Pseudo-class */
+        .skills li:last-child {
+            color: #e67e22;
+        }
+
+        .skills li {
+            padding: 6px;
+        }
+
+        /* Button */
+        .btn {
+            background-color: #254b87;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* Hover */
+        .btn:hover {
+            background-color: #e63946;
+        }
+
+        /* Active */
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Focus Pseudo-class */
+        input:focus {
+            outline: 2px solid #254b87;
+            border-color: #254b87;
+        }
+
+        input {
+            padding: 10px;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        /* AFTER Decorative Line */
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 3px;
+            background-color: #e63946;
+            margin: 8px auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #172b4d;
+        }
+
+        /* Selection Pseudo-element */
+        ::selection {
+            background-color: #254b87;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #172b4d;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 40px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+
+            .container {
+                width: 92%;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+
+            nav {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+
+        <h1>Creative Profile</h1>
+
+        <p>Learning CSS Pseudo-Classes and Pseudo-Elements</p>
+
+    </header>
+
+
+    <!-- Navigation -->
+    <nav>
+
+        <a href="#">Home</a>
+
+        <a href="#">About</a>
+
+        <a href="#">Skills</a>
+
+        <a href="#">Contact</a>
+
+    </nav>
+
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <div class="card">
+
+            <h2>Student Profile</h2>
+
+            <p class="description">
+
+                Welcome to my profile webpage. I am a
+                Computer Science student interested in
+                programming, web development and technology.
+
+            </p>
+
+
+            <!-- Skills Section -->
+            <div class="skills">
+
+                <h3 class="section-title">My Technical Skills</h3>
+
+                <ul>
+
+                    <li>C Programming</li>
+
+                    <li>HTML5</li>
+
+                    <li>CSS3</li>
+
+                    <li>JavaScript</li>
+
+                    <li>Linux Commands</li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Contact Section -->
+            <div style="margin-top: 25px;">
+
+                <h3>Contact Me</h3>
+
+                <input type="text" placeholder="Enter your name">
+
+                <input type="email" placeholder="Enter your email">
+
+                <button class="btn">Submit</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>HTML & CSS Practical | Pseudo-Classes and Pseudo-Elements</p>
+
+    </footer>
+
+</body>
+
+</html>

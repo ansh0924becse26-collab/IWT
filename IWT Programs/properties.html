@@ -1,0 +1,69 @@
+<!doctype html>
+
+<html>
+  <head>
+    <title>CSS Transform Properties</title>
+
+    <style>
+      body {
+        text-align: center;
+        background-color: lightgray;
+      }
+
+      .container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 50px;
+        margin-top: 80px;
+      }
+
+      .box {
+        width: 100px;
+        height: 100px;
+        background-color: royalblue;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: all 1s ease;
+      }
+
+      .box1:hover {
+        transform: translate(30px, 30px);
+      }
+
+      .box2:hover {
+        transform: rotate(360deg);
+      }
+
+      .box3:hover {
+        transform: scale(1.5);
+      }
+
+      .box4:hover {
+        transform: skew(20deg);
+      }
+
+      .box5:hover {
+        transform: matrix(1, 0, 0, 1, 30, 30);
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>CSS Transform Properties</h1>
+
+    <div class="container">
+      <div class="box box1">Translate</div>
+
+      <div class="box box2">Rotate</div>
+
+      <div class="box box3">Scale</div>
+
+      <div class="box box4">Skew</div>
+
+      <div class="box box5">Matrix</div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Portal — Ansh Arya</title>
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary-indigo: #4f46e5;
+      --primary-hover: #4338ca;
+      --surface-bg: #f8fafc;
+      --card-border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--surface-bg);
+      color: var(--text-main);
+      padding-top: 76px;
+    }
+
+    /* Glassmorphic Responsive Navbar */
+    .navbar-custom {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      color: var(--primary-indigo) !important;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-link {
+      font-weight: 500;
+      color: #334155 !important;
+      border-radius: 0.5rem;
+      padding: 0.5rem 0.85rem !important;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary-indigo) !important;
+      background-color: #eef2ff;
+    }
+
+    /* Cards & Surfaces */
+    .portal-card {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: 1rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .portal-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Student Profile Banner */
+    .profile-header-bg {
+      height: 88px;
+      background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+      border-radius: 1rem 1rem 0 0;
+    }
+
+    .avatar-ring {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 4px solid #ffffff;
+      margin-top: -39px;
+      background: #e0e7ff;
+      color: var(--primary-indigo);
+      font-weight: 700;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+    }
+
+    /* Stat Icon Badges */
+    .stat-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    /* Buttons */
+    .btn-indigo {
+      background-color: var(--primary-indigo);
+      border-color: var(--primary-indigo);
+      color: #ffffff;
+      font-weight: 500;
+      border-radius: 0.6rem;
+    }
+
+    .btn-indigo:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    .btn-outline-indigo {
+      border-color: #c7d2fe;
+      color: var(--primary-indigo);
+      font-weight: 500;
+      border-radius: 0.6rem;
+    }
+
+    .btn-outline-indigo:hover,
+    .btn-outline-indigo.active {
+      background-color: var(--primary-indigo);
+      border-color: var(--primary-indigo);
+      color: #ffffff;
+    }
+
+    /* Form Controls */
+    .form-control,
+    .form-select {
+      border-radius: 0.6rem;
+      border-color: #cbd5e1;
+      padding: 0.62rem 0.85rem;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--primary-indigo);
+      box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.15);
+    }
+
+    /* Schedule Timeline */
+    .schedule-item {
+      border-left: 3px solid var(--primary-indigo);
+      padding-left: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Responsive Bootstrap Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <i class="bi bi-mortarboard-fill fs-4"></i>
+        <span>Student Portal</span>
+      </a>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#portalNavbar" aria-controls="portalNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Collapsible Navigation Links -->
+      <div class="collapse navbar-collapse" id="portalNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-1">
+          <li class="nav-item">
+            <a class="nav-link active" href="#overview"><i class="bi bi-grid-1x2 me-1"></i> Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#courses"><i class="bi bi-book me-1"></i> Subjects</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#requests"><i class="bi bi-pencil-square me-1"></i> Requests & Support</a>
+          </li>
+        </ul>
+
+        <!-- Right Action Controls -->
+        <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+          <button class="btn btn-light position-relative rounded-circle p-2" type="button" title="Notifications">
+            <i class="bi bi-bell"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.65rem;">3</span>
+          </button>
+
+          <div class="dropdown">
+            <button class="btn btn-outline-secondary dropdown-toggle d-flex align-items-center gap-2 rounded-pill px-3" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-person-circle"></i>
+              <span>Ansh Arya</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+              <li><span class="dropdown-item-text small text-muted">Roll No: 2610990924</span></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item" href="#overview"><i class="bi bi-person me-2"></i>Academic Profile</a></li>
+              <li><a class="dropdown-item" href="#requests"><i class="bi bi-file-earmark-text me-2"></i>Academic Request</a></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="container py-4">
+
+    <!-- Top Welcome Header -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+      <div>
+        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-2">Semester 1 • 2026</span>
+        <h1 class="h3 fw-bold mb-1">Welcome back, Ansh Arya!</h1>
+        <p class="text-muted mb-0">Roll No: <strong class="text-dark">2610990924</strong> • Manage your subjects, schedule, and academic requests.</p>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="#courses" class="btn btn-outline-indigo"><i class="bi bi-journal-bookmark me-1"></i> View Subjects</a>
+        <a href="#requests" class="btn btn-indigo"><i class="bi bi-plus-lg me-1"></i> New Request</a>
+      </div>
+    </div>
+
+    <!-- Section 1: Dashboard Grid (Profile + Stats + Schedule) -->
+    <section id="overview" class="row g-4 mb-5">
+
+      <!-- Left Column: Student Profile Card -->
+      <div class="col-lg-4">
+        <div class="portal-card h-100">
+          <div class="profile-header-bg"></div>
+          <div class="px-4 pb-4">
+            <div class="d-flex justify-content-between align-items-end mb-3">
+              <div class="avatar-ring">AA</div>
+              <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1">Active Student</span>
+            </div>
+            <h5 class="fw-bold mb-0">Ansh Arya</h5>
+            <p class="text-muted small mb-3">B.E. Computer Science & Engineering</p>
+
+            <ul class="list-group list-group-flush small mb-3">
+              <li class="list-group-item px-0 d-flex justify-content-between">
+                <span class="text-muted">Roll Number</span>
+                <span class="fw-semibold">2610990924</span>
+              </li>
+              <li class="list-group-item px-0 d-flex justify-content-between">
+                <span class="text-muted">Enrolled Subjects</span>
+                <span class="fw-semibold">FCS, IWT, LAC, SPC</span>
+              </li>
+              <li class="list-group-item px-0 d-flex justify-content-between">
+                <span class="text-muted">University Email</span>
+                <span class="fw-semibold">ansh0924.becse26@chitkara.edu.in</span>
+              </li>
+            </ul>
+
+            <button class="btn btn-outline-indigo w-100 btn-sm" data-bs-toggle="modal" data-bs-target="#idCardModal">
+              <i class="bi bi-qr-code me-1"></i> Digital Student ID
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: 4 Stat Cards + Today's Schedule -->
+      <div class="col-lg-8">
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-3">
+            <div class="portal-card p-3 h-100">
+              <div class="stat-icon bg-primary-subtle text-primary mb-2"><i class="bi bi-award"></i></div>
+              <div class="text-muted small">Current CGPA</div>
+              <div class="h4 fw-bold mb-0">9.10</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="portal-card p-3 h-100">
+              <div class="stat-icon bg-success-subtle text-success mb-2"><i class="bi bi-book-half"></i></div>
+              <div class="text-muted small">Active Subjects</div>
+              <div class="h4 fw-bold mb-0">4 Core</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="portal-card p-3 h-100">
+              <div class="stat-icon bg-info-subtle text-info mb-2"><i class="bi bi-calendar-check"></i></div>
+              <div class="text-muted small">Attendance</div>
+              <div class="h4 fw-bold mb-0">94.2%</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="portal-card p-3 h-100">
+              <div class="stat-icon bg-warning-subtle text-warning mb-2"><i class="bi bi-clock-history"></i></div>
+              <div class="text-muted small">Lab Evaluations</div>
+              <div class="h4 fw-bold mb-0">2 Upcoming</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Today's Schedule Card -->
+        <div class="portal-card p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="fw-bold mb-0"><i class="bi bi-calendar3 text-primary me-2"></i>Today's Lecture & Lab Schedule</h6>
+            <span class="text-muted small">Thursday</span>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="schedule-item">
+                <span class="badge bg-light text-dark border mb-1">09:00 AM – 10:30 AM</span>
+                <div class="fw-semibold small">FCS: Foundations of Computer Science</div>
+                <div class="text-muted small">Turing Block • Room 302</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="schedule-item" style="border-color: #0ea5e9;">
+                <span class="badge bg-light text-dark border mb-1">10:45 AM – 12:15 PM</span>
+                <div class="fw-semibold small">IWT: Internet & Web Technologies</div>
+                <div class="text-muted small">Web Lab • Lab 4</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="schedule-item" style="border-color: #10b981;">
+                <span class="badge bg-light text-dark border mb-1">01:30 PM – 02:30 PM</span>
+                <div class="fw-semibold small">LAC: Linear Algebra & Calculus</div>
+                <div class="text-muted small">Newton Block • Hall 105</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="schedule-item" style="border-color: #f59e0b;">
+                <span class="badge bg-light text-dark border mb-1">02:45 PM – 04:15 PM</span>
+                <div class="fw-semibold small">SPC: Structured Programming in C</div>
+                <div class="text-muted small">Programming Lab • Lab 2</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Filterable Subject Cards Grid -->
+    <section id="courses" class="mb-5">
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-3 gap-2">
+        <div>
+          <h4 class="fw-bold mb-0">Enrolled Subjects</h4>
+          <p class="text-muted small mb-0">Semester subjects for Ansh Arya (2610990924)</p>
+        </div>
+        <div class="btn-group" role="group" aria-label="Subject filter">
+          <button type="button" class="btn btn-outline-indigo btn-sm active filter-btn" data-filter="all">All (4)</button>
+          <button type="button" class="btn btn-outline-indigo btn-sm filter-btn" data-filter="computing">Computing & Labs</button>
+          <button type="button" class="btn btn-outline-indigo btn-sm filter-btn" data-filter="mathematics">Mathematics</button>
+        </div>
+      </div>
+
+      <div class="row g-4" id="courseGrid">
+        <!-- Subject 1: FCS -->
+        <div class="col-md-6 col-xl-3 course-item" data-category="computing">
+          <div class="portal-card p-4 h-100 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span class="badge bg-primary-subtle text-primary">FCS</span>
+              <span class="text-muted small fw-semibold">4 Credits</span>
+            </div>
+            <h6 class="fw-bold mb-1">Foundations of Computer Science</h6>
+            <p class="text-muted small mb-3">Architecture, OS & Linux Basics</p>
+
+            <div class="mt-auto">
+              <div class="d-flex justify-content-between small mb-1">
+                <span class="text-muted">Syllabus Completed</span>
+                <span class="fw-semibold">82%</span>
+              </div>
+              <div class="progress mb-3" style="height: 6px;">
+                <div class="progress-bar bg-primary" style="width: 82%;"></div>
+              </div>
+              <button class="btn btn-light btn-sm w-100 fw-medium">Open FCS Notes <i class="bi bi-arrow-right ms-1"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subject 2: IWT -->
+        <div class="col-md-6 col-xl-3 course-item" data-category="computing">
+          <div class="portal-card p-4 h-100 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span class="badge bg-info-subtle text-info">IWT</span>
+              <span class="text-muted small fw-semibold">4 Credits</span>
+            </div>
+            <h6 class="fw-bold mb-1">Internet & Web Technologies</h6>
+            <p class="text-muted small mb-3">HTML5, CSS3, Bootstrap & JS</p>
+
+            <div class="mt-auto">
+              <div class="d-flex justify-content-between small mb-1">
+                <span class="text-muted">Syllabus Completed</span>
+                <span class="fw-semibold">88%</span>
+              </div>
+              <div class="progress mb-3" style="height: 6px;">
+                <div class="progress-bar bg-info" style="width: 88%;"></div>
+              </div>
+              <button class="btn btn-light btn-sm w-100 fw-medium">Open IWT Lab <i class="bi bi-arrow-right ms-1"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subject 3: LAC -->
+        <div class="col-md-6 col-xl-3 course-item" data-category="mathematics">
+          <div class="portal-card p-4 h-100 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span class="badge bg-success-subtle text-success">LAC</span>
+              <span class="text-muted small fw-semibold">4 Credits</span>
+            </div>
+            <h6 class="fw-bold mb-1">Linear Algebra & Calculus</h6>
+            <p class="text-muted small mb-3">Matrices, Partial Derivatives & Series</p>
+
+            <div class="mt-auto">
+              <div class="d-flex justify-content-between small mb-1">
+                <span class="text-muted">Syllabus Completed</span>
+                <span class="fw-semibold">76%</span>
+              </div>
+              <div class="progress mb-3" style="height: 6px;">
+                <div class="progress-bar bg-success" style="width: 76%;"></div>
+              </div>
+              <button class="btn btn-light btn-sm w-100 fw-medium">Open LAC Practice <i class="bi bi-arrow-right ms-1"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subject 4: SPC -->
+        <div class="col-md-6 col-xl-3 course-item" data-category="computing">
+          <div class="portal-card p-4 h-100 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span class="badge bg-warning-subtle text-warning">SPC</span>
+              <span class="text-muted small fw-semibold">4 Credits</span>
+            </div>
+            <h6 class="fw-bold mb-1">Structured Programming in C</h6>
+            <p class="text-muted small mb-3">Pointers, Arrays, Functions & Files</p>
+
+            <div class="mt-auto">
+              <div class="d-flex justify-content-between small mb-1">
+                <span class="text-muted">Syllabus Completed</span>
+                <span class="fw-semibold">85%</span>
+              </div>
+              <div class="progress mb-3" style="height: 6px;">
+                <div class="progress-bar bg-warning" style="width: 85%;"></div>
+              </div>
+              <button class="btn btn-light btn-sm w-100 fw-medium">Open SPC Programs <i class="bi bi-arrow-right ms-1"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Forms & Live Request Tracker Grid -->
+    <section id="requests" class="row g-4">
+      <!-- Validated Bootstrap Form -->
+      <div class="col-lg-7">
+        <div class="portal-card p-4">
+          <h5 class="fw-bold mb-1">Academic Request & Lab Query Form</h5>
+          <p class="text-muted small mb-4">Submit attendance corrections, subject queries, or certificate requests.</p>
+
+          <form id="portalRequestForm" class="needs-validation" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="studentName" class="form-label small fw-semibold">Student Name</label>
+                <input type="text" class="form-control" id="studentName" value="Ansh Arya" required />
+                <div class="invalid-feedback">Please enter your full name.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="rollNumber" class="form-label small fw-semibold">Roll Number</label>
+                <input type="text" class="form-control" id="rollNumber" value="2610990924" required />
+                <div class="invalid-feedback">Roll number is required.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="subjectSelect" class="form-label small fw-semibold">Related Subject</label>
+                <select class="form-select" id="subjectSelect" required>
+                  <option value="" selected disabled>Choose subject...</option>
+                  <option value="FCS (Foundations of CS)">FCS — Foundations of Computer Science</option>
+                  <option value="IWT (Internet & Web Tech)">IWT — Internet & Web Technologies</option>
+                  <option value="LAC (Linear Algebra & Calculus)">LAC — Linear Algebra & Calculus</option>
+                  <option value="SPC (Structured Programming in C)">SPC — Structured Programming in C</option>
+                  <option value="General / Admin">General / Administrative Office</option>
+                </select>
+                <div class="invalid-feedback">Please select a subject or category.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="priorityLevel" class="form-label small fw-semibold">Priority</label>
+                <select class="form-select" id="priorityLevel" required>
+                  <option value="Standard">Standard</option>
+                  <option value="Urgent">Urgent</option>
+                </select>
+              </div>
+
+              <div class="col-12">
+                <label for="requestNotes" class="form-label small fw-semibold">Request Description</label>
+                <textarea class="form-control" id="requestNotes" rows="3" placeholder="Enter details regarding your lab submission, attendance, or query..." required></textarea>
+                <div class="invalid-feedback">Please provide details for your request.</div>
+              </div>
+
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="confirmCheck" required />
+                  <label class="form-check-label small text-muted" for="confirmCheck">
+                    I verify that Roll No. <strong>2610990924</strong> and the details above are accurate.
+                  </label>
+                  <div class="invalid-feedback">Please confirm before submitting.</div>
+                </div>
+              </div>
+
+              <div class="col-12 d-flex gap-2 pt-2">
+                <button type="submit" class="btn btn-indigo px-4">
+                  <i class="bi bi-send me-1"></i> Submit Request
+                </button>
+                <button type="reset" class="btn btn-outline-secondary px-3">Reset</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Sidebar Request Tracker -->
+      <div class="col-lg-5">
+        <div class="portal-card p-4 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">Submitted Requests</h5>
+            <span class="badge bg-secondary-subtle text-secondary" id="ticketCount">2 Active</span>
+          </div>
+
+          <div class="list-group list-group-flush" id="ticketList">
+            <div class="list-group-item px-0 py-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="fw-semibold small">IWT (Internet & Web Tech)</span>
+                <span class="badge bg-success-subtle text-success">Verified</span>
+              </div>
+              <p class="text-muted small mb-1">Bootstrap responsive web project evaluation file uploaded.</p>
+              <span class="text-muted" style="font-size: 0.75rem;">Ref #2610-01 • 2 days ago</span>
+            </div>
+
+            <div class="list-group-item px-0 py-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="fw-semibold small">SPC (Structured Programming in C)</span>
+                <span class="badge bg-warning-subtle text-warning">Pending Review</span>
+              </div>
+              <p class="text-muted small mb-1">Lab record verification for pointers and dynamic memory allocation.</p>
+              <span class="text-muted" style="font-size: 0.75rem;">Ref #2610-02 • Yesterday</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Digital ID Modal -->
+  <div class="modal fade" id="idCardModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content border-0 rounded-4 shadow">
+        <div class="modal-header border-0 pb-0">
+          <h6 class="modal-title fw-bold">Digital Student ID</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center p-4">
+          <div class="avatar-ring mx-auto mb-3" style="margin-top: 0;">AA</div>
+          <h6 class="fw-bold mb-0">Ansh Arya</h6>
+          <p class="text-muted small mb-3">B.E. Computer Science & Engineering</p>
+          <div class="p-3 bg-light rounded-3 mb-2">
+            <i class="bi bi-qr-code-scan display-4 text-dark"></i>
+          </div>
+          <div class="small fw-semibold text-primary">Roll No: 2610990924</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="submitToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">
+          <i class="bi bi-check-circle-fill me-2"></i> Request logged for Ansh Arya (2610990924)!
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Subject Filter Buttons
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+
+        document.querySelectorAll('.course-item').forEach((card) => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Bootstrap Form Validation + Dynamic Ticket Creation
+    const form = document.getElementById('portalRequestForm');
+    const ticketList = document.getElementById('ticketList');
+    const ticketCount = document.getElementById('ticketCount');
+    const toastEl = document.getElementById('submitToast');
+    const toast = new bootstrap.Toast(toastEl);
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        event.stopPropagation();
+        form.classList.add('was-validated');
+        return;
+      }
+
+      const subject = document.getElementById('subjectSelect').value;
+      const priority = document.getElementById('priorityLevel').value;
+      const notes = document.getElementById('requestNotes').value;
+      const ticketNum = String(ticketList.children.length + 1).padStart(2, '0');
+
+      const newTicket = document.createElement('div');
+      newTicket.className = 'list-group-item px-0 py-3';
+      newTicket.innerHTML = `
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <span class="fw-semibold small">${subject}</span>
+          <span class="badge bg-primary-subtle text-primary">${priority}</span>
+        </div>
+        <p class="text-muted small mb-1">${notes}</p>
+        <span class="text-muted" style="font-size: 0.75rem;">Ref #2610-${ticketNum} • Just now</span>
+      `;
+
+      ticketList.prepend(newTicket);
+      ticketCount.textContent = `${ticketList.children.length} Active`;
+
+      document.getElementById('subjectSelect').selectedIndex = 0;
+      document.getElementById('requestNotes').value = '';
+      document.getElementById('confirmCheck').checked = false;
+      form.classList.remove('was-validated');
+      toast.show();
+    });
+  </script>
+</body>
+</html>

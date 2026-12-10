@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Responsive Food Menu</title>
+
+    <style>
+
+        /* Universal Selector */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background-color: #d35400;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 16px;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #333;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            color: #f39c12;
+        }
+
+        /* Main Heading */
+        .heading {
+            text-align: center;
+            margin: 35px 0;
+        }
+
+        .heading h2 {
+            font-size: 28px;
+            color: #d35400;
+        }
+
+        .heading p {
+            color: #777;
+            margin-top: 8px;
+        }
+
+        /* Food Container */
+        .food-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        /* Food Card */
+        .food-card {
+            background-color: white;
+            width: 260px;
+            min-height: 350px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Food Image */
+        .food-image {
+            width: 100%;
+            height: 140px;
+            background-color: #fff0e5;
+            border-radius: 8px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        /* Food Name */
+        .food-card h3 {
+            font-size: 21px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        /* Description */
+        .food-card p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        /* Price */
+        .price {
+            color: #d35400;
+            font-size: 21px;
+            font-weight: bold;
+            margin-top: auto;
+            margin-bottom: 15px;
+        }
+
+        /* Button */
+        .btn {
+            background-color: #d35400;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .btn:hover {
+            background-color: #a84300;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+
+            header h1 {
+                font-size: 25px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            .food-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .food-card {
+                width: 100%;
+                max-width: 350px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+
+        <h1>Foodie's Restaurant</h1>
+
+        <p>Delicious Food, Fresh Taste!</p>
+
+    </header>
+
+
+    <!-- Navigation -->
+    <nav>
+
+        <a href="#">Home</a>
+
+        <a href="#">Menu</a>
+
+        <a href="#">About</a>
+
+        <a href="#">Contact</a>
+
+    </nav>
+
+
+    <!-- Heading -->
+    <div class="heading">
+
+        <h2>Our Food Menu</h2>
+
+        <p>Choose your favourite food from our menu</p>
+
+    </div>
+
+
+    <!-- Food Cards Container -->
+    <div class="food-container">
+
+
+        <!-- Food 1 -->
+        <div class="food-card">
+
+            <div class="food-image">🍕</div>
+
+            <h3>Pizza</h3>
+
+            <p>
+                Delicious cheese pizza topped with
+                fresh vegetables and herbs.
+            </p>
+
+            <div class="price">₹249</div>
+
+            <button class="btn">Order Now</button>
+
+        </div>
+
+
+        <!-- Food 2 -->
+        <div class="food-card">
+
+            <div class="food-image">🍔</div>
+
+            <h3>Burger</h3>
+
+            <p>
+                Fresh burger with crispy patty,
+                cheese and special sauce.
+            </p>
+
+            <div class="price">₹149</div>
+
+            <button class="btn">Order Now</button>
+
+        </div>
+
+
+        <!-- Food 3 -->
+        <div class="food-card">
+
+            <div class="food-image">🍝</div>
+
+            <h3>Pasta</h3>
+
+            <p>
+                Creamy pasta prepared with
+                delicious Italian flavours.
+            </p>
+
+            <div class="price">₹199</div>
+
+            <button class="btn">Order Now</button>
+
+        </div>
+
+
+        <!-- Food 4 -->
+        <div class="food-card">
+
+            <div class="food-image">🍟</div>
+
+            <h3>French Fries</h3>
+
+            <p>
+                Crispy golden potato fries
+                served with tasty seasoning.
+            </p>
+
+            <div class="price">₹99</div>
+
+            <button class="btn">Order Now</button>
+
+        </div>
+
+
+        <!-- Food 5 -->
+        <div class="food-card">
+
+            <div class="food-image">🍜</div>
+
+            <h3>Noodles</h3>
+
+            <p>
+                Hot and spicy noodles prepared
+                with fresh vegetables.
+            </p>
+
+            <div class="price">₹129</div>
+
+            <button class="btn">Order Now</button>
+
+        </div>
+
+
+        <!-- Food 6 -->
+        <div class="food-card">
+
+            <div class="food-image">🥪</div>
+
+            <h3>Sandwich</h3>
+
+            <p>
+                Fresh vegetable sandwich with
+                cheese and delicious fillings.
+            </p>
+
+            <div class="price">₹119</div>
+
+            <button class="btn">Order Now</button>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>© 2026 Foodie's Restaurant | All Rights Reserved</p>
+
+    </footer>
+
+
+</body>
+
+</html>
